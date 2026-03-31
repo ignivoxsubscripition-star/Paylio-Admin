@@ -1,65 +1,97 @@
+import Link from "next/link";
 import Image from "next/image";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Eye, Mail, Lock } from "lucide-react";
 
-export default function Home() {
+export default function LoginPage() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
+    <div className="min-h-screen w-full lg:grid lg:grid-cols-2 bg-white font-sans">
+      {/* Left side: Image */}
+      <div className="hidden lg:block relative h-full">
         <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
+          src="/assets/Login image.png"
+          alt="Login background"
+          fill
+          className="object-cover"
           priority
+          quality={100}
         />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+      </div>
+
+      {/* Right side: Login Form */}
+      <div className="relative flex flex-col items-center justify-center p-8 lg:p-12 bg-white">
+        {/* Logo - Positioned top-left of right pane */}
+        <div className="absolute top-10 left-7 lg:top-12 lg:left-7">
+          <Image
+            src="/assets/Paylio logo.svg"
+            alt="Paylio Logo"
+            width={120}
+            height={40}
+            priority
+            className="h-12 w-auto"
+          />
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+
+        <div className="mx-auto w-full max-w-[400px] flex flex-col justify-center">
+          <div className="mb-10 text-center">
+            <h1 className="text-[28px] lg:text-[32px] font-extrabold tracking-tight text-[#1E293B] leading-tight">
+              Welcome back
+            </h1>
+          </div>
+
+          <form action="/dashboard" className="space-y-6">
+            <div className="space-y-2">
+              <Label htmlFor="email" className="text-[15px] font-bold text-[#1E293B] ml-1">
+                E mail
+              </Label>
+              <div className="relative group">
+                <div className="absolute left-5 top-1/2 -translate-y-1/2 pointer-events-none">
+                  <Mail className="h-5.5 w-5.5 text-slate-300 group-focus-within:text-[#426cb6] transition-colors" />
+                </div>
+                <input
+                  id="email"
+                  type="email"
+                  placeholder="Paylio@gmail.com"
+                  className="w-full h-[56px] pl-14 pr-6 rounded-xl border border-slate-200 focus:outline-none focus:ring-4 focus:ring-[#426cb6]/10 focus:border-[#426cb6] text-[#1E293B] bg-white text-[15.5px] transition-all placeholder:text-slate-300 font-medium"
+                />
+              </div>
+            </div>
+
+            <div className="space-y-2">
+              <Label htmlFor="password" className="text-[15px] font-bold text-[#1E293B] ml-1">
+                Password
+              </Label>
+              <div className="relative group">
+                <div className="absolute left-5 top-1/2 -translate-y-1/2 pointer-events-none">
+                  <Lock className="h-5.5 w-5.5 text-slate-300 group-focus-within:text-[#426cb6] transition-colors" />
+                </div>
+                <input
+                  id="password"
+                  type="password"
+                  placeholder="Password"
+                  className="w-full h-[56px] pl-14 pr-12 rounded-xl border border-slate-200 focus:outline-none focus:ring-4 focus:ring-[#426cb6]/10 focus:border-[#426cb6] text-[#1E293B] bg-white text-[15.5px] transition-all placeholder:text-slate-300 font-medium"
+                />
+                <button
+                  type="button"
+                  className="absolute right-5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 transition-colors"
+                  aria-label="Toggle password visibility"
+                >
+                  <Eye className="h-5.5 w-5.5" />
+                </button>
+              </div>
+            </div>
+
+            <Button
+              type="submit"
+              className="w-full h-[56px] !mt-8 text-[17px] font-bold bg-[#426cb6] hover:bg-[#345899] text-white rounded-xl shadow-xl shadow-[#426cb6]/20 transition-all active:scale-[0.98] border-none"
+            >
+              Sign in
+            </Button>
+          </form>
         </div>
-      </main>
+      </div>
     </div>
   );
 }
