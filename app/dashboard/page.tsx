@@ -13,6 +13,7 @@ import { Button } from "@/components/ui/button";
 import { ChartCard } from "@/components/dashboard/ChartCard";
 import { Input } from "@/components/ui/input";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { UserFilterMenu } from "@/components/dashboard/UserFilterMenu";
 
 const recentTransactions = [
   { id: "567492309543", userId: "56416", amount: "₹4,560", status: "Paid", date: "12/05/2026", method: "Wallet" },
@@ -55,11 +56,11 @@ export default function DashboardPage() {
 
       {/* Metrics Row (Reduced Radius) */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <Card className="rounded-2xl border-none shadow-sm bg-white overflow-hidden group font-sans">
+        <Card className="rounded-2xl border-none shadow-sm bg-white overflow-visible group font-sans">
           <CardContent className="p-6">
             <div className="flex justify-between items-start mb-6">
               <p className="text-[14px] font-bold text-slate-400 uppercase tracking-wider">User</p>
-              <Filter className="h-5 w-5 text-slate-200" />
+              <UserFilterMenu />
             </div>
             <div className="flex items-center space-x-5">
               <div className="h-14 w-14 rounded-2xl bg-[#F0F4FF] flex items-center justify-center">
@@ -73,11 +74,11 @@ export default function DashboardPage() {
           </CardContent>
         </Card>
 
-        <Card className="rounded-2xl border-none shadow-sm bg-white overflow-hidden group font-sans">
+        <Card className="rounded-2xl border-none shadow-sm bg-white overflow-visible group font-sans">
           <CardContent className="p-6">
             <div className="flex justify-between items-start mb-6">
               <p className="text-[14px] font-bold text-slate-400 uppercase tracking-wider">User</p>
-              <Filter className="h-5 w-5 text-slate-200" />
+              <UserFilterMenu />
             </div>
             <div className="flex items-center space-x-5">
               <div className="h-14 w-14 rounded-2xl bg-[#F0F4FF] flex items-center justify-center">
@@ -91,7 +92,7 @@ export default function DashboardPage() {
           </CardContent>
         </Card>
 
-        <Card className="rounded-2xl border-none shadow-sm bg-white overflow-hidden group font-sans">
+        <Card className="rounded-2xl border-none shadow-sm bg-white overflow-visible group font-sans">
           <CardContent className="p-6">
             <div className="flex justify-between items-start mb-6">
               <p className="text-[14px] font-bold text-slate-400 uppercase tracking-wider">Invoice</p>
