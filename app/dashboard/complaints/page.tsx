@@ -9,14 +9,7 @@ import {
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
 
-interface Complaint {
-  complaintId: string;
-  userId: string;
-  amount: string;
-  method: string;
-  date: string;
-  status: string;
-}
+import { Complaint } from "@/types";
 
 const mockComplaints: Complaint[] = Array(7).fill({
   complaintId: "65789412364",

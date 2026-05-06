@@ -20,21 +20,7 @@ import { UserFilterMenu } from "@/components/dashboard/UserFilterMenu";
 import { useRouter } from "next/navigation";
 
 // ── Types ──────────────────────────────────────────────────────────────────
-interface User {
-  id: string;
-  name: string;
-  status: "Active" | "Blocked";
-  kyc: "Completed" | "Pending";
-  earned: string;
-  invoice: number;
-  walletBalance: string;
-  email: string;
-  phone: string;
-  gstin: string;
-  lifetimeEarning: string;
-  createdDate: string;
-  avatarUrl?: string;
-}
+import { User } from "@/types";
 
 // ── Mock Data ──────────────────────────────────────────────────────────────
 const mockUsers: User[] = Array.from({ length: 8 }, (_, i) => ({
